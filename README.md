@@ -18,7 +18,7 @@ Portafolio de **BackBone Academy**, antes Quantum Economics & Analytics: tutorí
 ## Recursos para la nueva versión de la web
 
 - [`recursos/`](recursos/README.md): logos (el de octubre y el nuevo de diciembre), piezas de redes, las publicaciones de noviembre con sus textos y los documentos institucionales (misión, visión, valores). La guía de qué usar está en `recursos/README.md`.
-- [`docs/PLAN_CLASES_ASINCRONICAS.md`](docs/PLAN_CLASES_ASINCRONICAS.md): plan de la futura plataforma de clases asincrónicas. **Es solo contexto; no se implementa todavía.**
+- [`docs/PLAN_CLASES_ASINCRONICAS.md`](docs/PLAN_CLASES_ASINCRONICAS.md): plan de la futura plataforma de clases asincrónicas y del catálogo de simuladores que irá creciendo. **Es solo contexto; no se implementa todavía.**
 
 ## Cómo está armado
 

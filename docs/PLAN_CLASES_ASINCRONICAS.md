@@ -4,7 +4,7 @@
 
 ## Para qué
 
-BackBone Academy está grabando clases asincrónicas (empezando por **Microeconomía I · Sección 1**: 5 clases base + 2 videos extra de demostración, cada una con sus PDFs). La web tiene que pasar de ser un sitio estático en GitHub Pages a una plataforma con login, matrículas, pagos y videos protegidos, para Microeconomía, Macroeconomía, Matemática, Econometría y los cursos que vengan.
+BackBone Academy está grabando clases asincrónicas (empezando por **Microeconomía I · Sección 1**: 5 clases base + 2 videos extra de demostración, cada una con sus PDFs). La web tiene que pasar de ser un sitio estático en GitHub Pages a una plataforma con login, matrículas, pagos y videos protegidos, para Microeconomía, Macroeconomía, Matemática, Econometría y los cursos que vengan. Además, tiene que permitir **sumar más simuladores y calculadoras** a los que ya existen (sección 4).
 
 ## 1. GitHub, seguridad y videos "sin descarga"
 
@@ -37,7 +37,28 @@ Si más adelante se agregan tarjetas con Culqi, Mercado Pago o Izipay, no cobran
   - Materiales por clase (`01_informe_apa.pdf`, `02_practica_5_preguntas.pdf`, `03_practica_extendida.pdf`, `04_slides_beamer.pdf`) → **al almacenamiento privado** desde el panel `/admin`.
 - **Nunca a GitHub:** `.env` ni ningún archivo con claves de API, `.venv/`, carpetas de compilación (`_build_4k/`), audios (`07_audio/`) ni ningún `.mp4`. El `.gitignore` de este repositorio ya bloquea varios de ellos.
 
-## 4. Prompt técnico para quien lo implemente
+## 4. Simuladores y herramientas: tienen que poder crecer
+
+La web no es solo cursos. Hoy la sección **"Herramientas gratis para practicar"** (`#practica` en `index.html`) tiene:
+
+| Herramienta | Tipo | Dónde vive |
+|---|---|---|
+| Simulador de admisión PEU SUNASS · Economía | Simulador de examen | Fuera de este repositorio: `https://leonardovelasquez14-detg.github.io/peu-sunass-economia/` |
+| Monopolio y discriminación de precios | Calculadora | `herramientas/monopolio/` |
+| Monopolio de tercer grado con plantas | Calculadora | `herramientas/monopolio-tercer-grado/` |
+| Duopolio y teoría de juegos | Calculadora | `herramientas/duopolio/` |
+| Oligopolio: Cournot, Bertrand y Stackelberg | Calculadora | `herramientas/oligopolios/` |
+
+**Edu va a seguir agregando simuladores** (de otros exámenes, cursos y temas). Hoy, para sumar uno, hay que copiar a mano una tarjeta en `#practica`, otra entrada en el menú Explorar y otra en el pie de página. La plataforma nueva tiene que resolverlo así:
+
+- **Catálogo de herramientas administrable desde `/admin`**, igual que los cursos: crear, editar, ocultar, destacar y reordenar simuladores y calculadoras sin tocar código. La portada, el menú Explorar, el buscador y el pie se arman solos a partir de ese catálogo.
+- **Datos de cada herramienta:** título, slug, tipo (`simulador_examen`, `calculadora`, `otro`), área (Microeconomía, Macroeconomía, Matemática, Econometría…), examen o curso relacionado, descripción corta, imagen o ícono, si es **externa** (URL a otro sitio, como el PEU SUNASS) o **interna** (ruta dentro del sitio), acceso (`gratis`, `requiere_cuenta` o `incluido_en_curso`), destacada sí/no, orden y estado (borrador/publicado).
+- **Gratis por defecto y sin cuenta**, como hoy. Debe quedar listo para que algunos simuladores sean solo para alumnos con cuenta o con matrícula en un curso, sin rehacer nada.
+- **Opcional, para alumnos con cuenta:** guardar intentos y puntajes de los simuladores de examen, para que vean su avance.
+- **No romper lo que ya existe:** las rutas `herramientas/...` y el enlace al PEU SUNASS deben seguir funcionando. Los simuladores nuevos pueden vivir en este repositorio, en uno propio enlazado o, más adelante, integrados en la plataforma.
+- **Pensar igual para todo lo que vaya a crecer:** nuevas áreas, cursos, profesores, simuladores y métodos de pago se agregan desde `/admin`, nunca editando HTML a mano.
+
+## 5. Prompt técnico para quien lo implemente
 
 Cuando toque construirlo, este es el encargo completo (pensado para pegarlo en un asistente de código dentro de este repositorio):
 
@@ -81,11 +102,19 @@ Actúa como un arquitecto de software senior Full-Stack especialista en platafor
 - Límite de 1–2 sesiones activas simultáneas por cuenta (anti-compartición).
 - Validación MIME y tamaño de archivos, rate limiting en auth/checkout/signed-urls, cabeceras HTTPS/HSTS/CSP y cero API keys en código cliente o GitHub.
 
+7. CATÁLOGO DE SIMULADORES Y HERRAMIENTAS (DEBE CRECER SIN TOCAR CÓDIGO):
+- Hoy la portada tiene el Simulador de admisión PEU SUNASS (externo: https://leonardovelasquez14-detg.github.io/peu-sunass-economia/) y 4 calculadoras internas en herramientas/ (monopolio, monopolio-tercer-grado, duopolio, oligopolios). Se agregarán más simuladores con el tiempo.
+- Tabla tools: título, slug, tipo (simulador_examen / calculadora / otro), categoría, curso o examen relacionado, descripción, ícono/imagen, is_external + external_url o internal_path, acceso (gratis / requiere_cuenta / incluido_en_curso), destacado, orden y estado draft/published.
+- Gestión desde /admin (crear, editar, ocultar, destacar, reordenar). La sección de herramientas de la portada, el menú Explorar, el buscador y el pie se generan desde esta tabla.
+- Gratis y sin cuenta por defecto; preparado para restringir algunos a usuarios con cuenta o matrícula.
+- Opcional: tool_attempts para guardar intentos y puntajes de simuladores de examen de usuarios con cuenta.
+- No romper las rutas actuales de herramientas/ ni el enlace externo del PEU SUNASS.
+
 ENTREGABLE PASO A PASO:
 1) Primero audita la estructura actual de este repo y propón el plan de integración sin romper páginas existentes.
 2) Genera la migración SQL completa de Supabase (tablas, índices, triggers y políticas RLS).
-3) Implementa /cursos, /cursos/[slug], /aula/[curso], checkout por transferencia/Yape/Plin y el panel /admin.
-4) Incluye una guía o seed inicial para cargar Microeconomía I · Sección 1 (5 clases base + 2 Videos Extra de Demostración + sus PDFs).
+3) Implementa /cursos, /cursos/[slug], /aula/[curso], /herramientas (catálogo de simuladores y calculadoras), checkout por transferencia/Yape/Plin y el panel /admin.
+4) Incluye una guía o seed inicial para cargar Microeconomía I · Sección 1 (5 clases base + 2 Videos Extra de Demostración + sus PDFs) y las 5 herramientas actuales (PEU SUNASS + 4 calculadoras).
 ```
 
 ## Puntos a decidir antes de empezar
