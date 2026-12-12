@@ -1,6 +1,6 @@
 # Plan: módulo de Clases Asincrónicas
 
-> **⚠️ NO IMPLEMENTAR TODAVÍA.** Este documento es contexto de lo que se va a construir más adelante y lo hará otro compañero cuando se le asigne. Está aquí para que quien actualice la web ahora entienda hacia dónde va el proyecto y no tome decisiones que luego estorben (por ejemplo, subir videos al repositorio).
+> **⚠️ La página publicada no se toca.** Este es el encargo para el compañero que construye la nueva plataforma. Se trabaja en paralelo (rama o repositorio aparte) y la web actual sigue igual hasta que Edu apruebe el cambio. Antes de empezar, lee [`EMPIEZA_AQUI.md`](EMPIEZA_AQUI.md).
 
 ## Para qué
 
