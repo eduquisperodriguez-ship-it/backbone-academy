@@ -1,0 +1,18 @@
+# Claves y entornos: nunca al repositorio
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+
+# Videos y audios: van a Bunny Stream o a la carpeta de Edu, no a GitHub
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

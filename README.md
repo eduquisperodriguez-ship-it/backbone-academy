@@ -15,6 +15,12 @@ Portafolio de **BackBone Academy**, antes Quantum Economics & Analytics: tutorí
 | Web de Quantum, primera versión (archivo) | [`/archivo/quantum-v1/`](https://eduquisperodriguez-ship-it.github.io/backbone-academy/archivo/quantum-v1/) |
 | Web de Quantum, segunda versión (archivo) | [`/archivo/quantum-v2/`](https://eduquisperodriguez-ship-it.github.io/backbone-academy/archivo/quantum-v2/) |
 
+## Recursos para la nueva versión de la web
+
+- [`recursos/`](recursos/README.md): logos (el de octubre y el nuevo de diciembre), piezas de redes, las publicaciones de noviembre con sus textos y los documentos institucionales (misión, visión, valores). La guía de qué usar está en `recursos/README.md`.
+- [`docs/EMPIEZA_AQUI.md`](docs/EMPIEZA_AQUI.md): **para el compañero que construye la nueva plataforma**. Reglas, cuentas a crear y orden de trabajo.
+- [`docs/PLAN_CLASES_ASINCRONICAS.md`](docs/PLAN_CLASES_ASINCRONICAS.md): plan y encargo técnico de la plataforma (cursos asincrónicos, pagos, hosting y catálogo de simuladores). La página publicada no cambia hasta que Edu lo apruebe.
+
 ## Cómo está armado
 
 Es un sitio estático: HTML, CSS y JavaScript sin compilar. Se puede abrir en Visual Studio Code y ver con la extensión *Live Server*, o con `python3 -m http.server` desde esta carpeta.
