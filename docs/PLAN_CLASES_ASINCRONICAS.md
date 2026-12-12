@@ -1,6 +1,6 @@
 # Plan: módulo de Clases Asincrónicas
 
-> **⚠️ La página publicada no se toca.** Este es el encargo para el compañero que construye la nueva plataforma. Se trabaja en paralelo, en un repositorio privado aparte (`backbone-plataforma`), y la web actual sigue igual hasta que Edu apruebe el cambio. Antes de empezar, lee [`EMPIEZA_AQUI.md`](EMPIEZA_AQUI.md).
+> **⚠️ La página publicada no se toca.** Este es el encargo para Fabricio y Leonardo, que construyen la nueva plataforma. Se trabaja en paralelo, en un repositorio privado aparte (`backbone-plataforma`), y la web actual sigue igual hasta que ellos den la plataforma por lista. Antes de empezar, lee [`EMPIEZA_AQUI.md`](EMPIEZA_AQUI.md).
 
 ## Para qué
 
@@ -49,7 +49,7 @@ La web no es solo cursos. Hoy la sección **"Herramientas gratis para practicar"
 | Duopolio y teoría de juegos | Calculadora | `herramientas/duopolio/` |
 | Oligopolio: Cournot, Bertrand y Stackelberg | Calculadora | `herramientas/oligopolios/` |
 
-**Edu va a seguir agregando simuladores** (de otros exámenes, cursos y temas). Hoy, para sumar uno, hay que copiar a mano una tarjeta en `#practica`, otra entrada en el menú Explorar y otra en el pie de página. La plataforma nueva tiene que resolverlo así:
+**Se van a seguir agregando simuladores** (de otros exámenes, cursos y temas). Hoy, para sumar uno, hay que copiar a mano una tarjeta en `#practica`, otra entrada en el menú Explorar y otra en el pie de página. La plataforma nueva tiene que resolverlo así:
 
 - **Catálogo de herramientas administrable desde `/admin`**, igual que los cursos: crear, editar, ocultar, destacar y reordenar simuladores y calculadoras sin tocar código. La portada, el menú Explorar, el buscador y el pie se arman solos a partir de ese catálogo.
 - **Datos de cada herramienta:** título, slug, tipo (`simulador_examen`, `calculadora`, `otro`), área (Microeconomía, Macroeconomía, Matemática, Econometría…), examen o curso relacionado, descripción corta, imagen o ícono, si es **externa** (URL a otro sitio, como el PEU SUNASS) o **interna** (ruta dentro del sitio), acceso (`gratis`, `requiere_cuenta` o `incluido_en_curso`), destacada sí/no, orden y estado (borrador/publicado).
@@ -122,4 +122,4 @@ ENTREGABLE PASO A PASO:
 1. **Paleta:** el prompt usa `#080A0F` / `#5D9CD4` / oro; el manual de marca y los logos usan azul noche `#18233A` y pizarra `#5A7BB0` (ver `recursos/README.md`). Hay que elegir una.
 2. **Logo oficial:** `recursos/01-logo-nuevo/` (azul noche) o `recursos/01-logo-nuevo/01-logo-v2/` (con índigo).
 3. ~~Repositorio público o privado~~ **Decidido (12/12/2026):** la plataforma se construye en un repositorio nuevo y privado (`backbone-plataforma`). Este repositorio público sigue siendo la web actual y la fuente de los recursos de marca.
-4. **Datos de la Sección 1:** títulos, duraciones y nombres de los 7 videos y sus PDFs los tiene Edu; se puede preparar un `seed_seccion1.json` cuando toque.
+4. **Datos de la Sección 1:** títulos, duraciones y nombres de los 7 videos y sus PDFs están en la carpeta de trabajo del proyecto (`MICROECONOMIA_ASINCRONICO`), fuera de GitHub; se puede preparar un `seed_seccion1.json` cuando toque.
