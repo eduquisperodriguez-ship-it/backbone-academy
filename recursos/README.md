@@ -1,6 +1,6 @@
 # Recursos de marca e institucionales
 
-Material para actualizar la web de BackBone Academy: logos, piezas de redes, publicaciones con sus textos y los documentos institucionales. Todo viene de la carpeta de trabajo de Edu (`Documentos/backbone`), copiado tal cual.
+Material para actualizar la web de BackBone Academy: logos, piezas de redes, publicaciones con sus textos y los documentos institucionales. Todo viene de la carpeta de trabajo del proyecto (`Documentos/backbone`), copiado tal cual.
 
 > **Este repositorio es público** y GitHub Pages sirve todo lo que hay aquí. Por eso solo se subió material que ya es público o que va a ir en la web. Lee "Lo que NO está aquí" al final.
 
@@ -35,7 +35,7 @@ Cada imagen viene en `.svg` (editable, para la web) y `.png` (lista para usar). 
 
 ## Qué usar en la web
 
-- **Logo:** el de `01-logo-nuevo/`. Hay dos variantes, la de un solo color (azul noche) y la `01-logo-v2/` con vértebras índigo. **Edu decide cuál queda como oficial**; pregúntale antes de reemplazar `assets/img/backbone-b.svg` y los favicons.
+- **Logo:** el de `01-logo-nuevo/`. Hay dos variantes, la de un solo color (azul noche) y la `01-logo-v2/` con vértebras índigo. **Fabricio y Leonardo deciden cuál queda como oficial** antes de reemplazar `assets/img/backbone-b.svg` y los favicons.
 - **Íconos de secciones o áreas:** los de `02-redes/destacados-nuevos/` sirven para tarjetas de Microeconomía, Macroeconomía, Matemáticas, Cursos y Simuladores.
 - **Textos de "Quiénes somos", misión y visión:** de `04-institucional/Documento_Institucional_Ecosistema_Backbone.pdf`.
 - **Publicaciones o blog:** las láminas de `03-publicaciones-noviembre/` y sus captions en los `COPIES_SEMANA_0X.md`.
@@ -56,7 +56,7 @@ Tomados de los SVG de los logos y de la presentación institucional (diciembre 2
 | Arena | `#DDD8CC` | Bordes y divisores |
 | Tinta | `#1E293B` | Texto principal sobre claro |
 
-Ojo: el plan de clases asincrónicas (`docs/PLAN_CLASES_ASINCRONICAS.md`) propone otra paleta (`#080A0F`, `#5D9CD4`, oro `#D8B35B`…). Antes de usarla hay que confirmar con Edu cuál manda.
+Ojo: el plan de clases asincrónicas (`docs/PLAN_CLASES_ASINCRONICAS.md`) propone otra paleta (`#080A0F`, `#5D9CD4`, oro `#D8B35B`…). Antes de usarla hay que decidir cuál manda.
 
 ## Voz de la marca
 
@@ -68,6 +68,6 @@ Ojo: el plan de clases asincrónicas (`docs/PLAN_CLASES_ASINCRONICAS.md`) propon
 
 ## Lo que NO está aquí (y por qué)
 
-- **Videos (`.mp4`) y audios:** pesan mucho y, según el plan, los videos de las clases van en Bunny Stream, nunca en GitHub. Si necesitas un reel para la web, pídeselo a Edu.
+- **Videos (`.mp4`) y audios:** pesan mucho y, según el plan, los videos de las clases van en Bunny Stream, nunca en GitHub. Los reels están en la carpeta de trabajo del proyecto, fuera de GitHub.
 - **Material de cursos de pago** (por ejemplo, el PDF de Microeconometría del PEU Sunass): si se sube aquí, cualquiera lo descarga gratis.
-- **Scripts de generación de publicaciones, `.venv/` y `.env`:** son herramientas internas de Edu, no hacen falta para la web, y `.env` lleva claves privadas.
+- **Scripts de generación de publicaciones, `.venv/` y `.env`:** son herramientas internas, no hacen falta para la web, y `.env` lleva claves privadas.
