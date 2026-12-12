@@ -1,6 +1,8 @@
 # Empieza aquí
 
-Guía para el compañero que va a construir la nueva plataforma de BackBone Academy (cursos asincrónicos, pagos, simuladores).
+Guía para quienes construyen la nueva plataforma de BackBone Academy (cursos asincrónicos, pagos, simuladores).
+
+**Equipo:** Fabricio ([@Fabrizzio10](https://github.com/Fabrizzio10)) y Leonardo ([@leonardovelasquez14-DETG](https://github.com/leonardovelasquez14-DETG)). Nadie más participa ni tiene que confirmar nada; Edu revisa los avances.
 
 ## 1. Lee esto primero
 
