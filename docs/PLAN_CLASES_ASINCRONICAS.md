@@ -1,0 +1,96 @@
+# Plan: módulo de Clases Asincrónicas
+
+> **⚠️ NO IMPLEMENTAR TODAVÍA.** Este documento es contexto de lo que se va a construir más adelante y lo hará otro compañero cuando se le asigne. Está aquí para que quien actualice la web ahora entienda hacia dónde va el proyecto y no tome decisiones que luego estorben (por ejemplo, subir videos al repositorio).
+
+## Para qué
+
+BackBone Academy está grabando clases asincrónicas (empezando por **Microeconomía I · Sección 1**: 5 clases base + 2 videos extra de demostración, cada una con sus PDFs). La web tiene que pasar de ser un sitio estático en GitHub Pages a una plataforma con login, matrículas, pagos y videos protegidos, para Microeconomía, Macroeconomía, Matemática, Econometría y los cursos que vengan.
+
+## 1. GitHub, seguridad y videos "sin descarga"
+
+- **GitHub Pages solo no sirve para cursos de pago:** es estático y público; cualquiera abre el inspector del navegador y baja los videos y los PDFs.
+- **Solución sin dejar GitHub:** el código sigue en GitHub (idealmente en un repositorio privado) y se conecta a **Cloudflare Pages** o **Vercel** (web y API), con **Supabase** (login, base de datos PostgreSQL y PDFs privados) y **Bunny Stream** (video HD 1080p protegido).
+- **Seguridad prevista:**
+  1. **Video HD sin descarga directa:** streaming por segmentos **HLS** (nunca un `.mp4` público), **URLs firmadas (Token Auth)** que caducan en 10–15 min, **bloqueo por dominio/referer** (solo se reproduce en la web), clic derecho y `nodownload` bloqueados, y **marca de agua dinámica** con el correo del alumno sobre el video (desanima grabar la pantalla).
+  2. **PDFs protegidos:** en un bucket privado, descargables solo con una **URL firmada de 60 segundos** que el servidor genera después de verificar la matrícula.
+  3. **Contra cuentas compartidas:** máximo **1–2 sesiones a la vez** por alumno (si entra un tercer dispositivo, se cierra la sesión más antigua), **Row Level Security (RLS)** en toda la base de datos y el rol `admin` validado siempre en el servidor.
+
+## 2. Costos estimados (2026)
+
+| Componente | Servicio recomendado | Inicio (0–200 alumnos) | Crecimiento (200–1 000 alumnos) |
+| :--- | :--- | :--- | :--- |
+| Código fuente | GitHub (privado) | $0 / mes | $0 / mes |
+| Web y API | Cloudflare Pages (o Vercel) | $0 / mes | $0 / mes (CF) o $20 / mes (Vercel Pro) |
+| Base de datos, login y PDFs privados | Supabase | $0 / mes (Free) | $25 / mes (Pro) |
+| Video HD 1080p protegido | Bunny Stream (HLS + Token + Lock) | $1 – $10 / mes | $15 – $40 / mes |
+| Correos automáticos | Resend | $0 / mes (3 000 correos) | $0 – $20 / mes |
+| Pagos por transferencia / Yape / Plin | Flujo propio con comprobante | $0 / mes (0 % comisión) | $0 / mes (0 % comisión) |
+| Dominio propio | `.com` / `.pe` | ~$1 / mes | ~$1 / mes |
+| **Total** | | **$2 – $12 USD / mes** | **$41 – $86 USD / mes** |
+
+Si más adelante se agregan tarjetas con Culqi, Mercado Pago o Izipay, no cobran mensualidad pero sí alrededor de 3,5 %–4,2 % + ~S/ 1,00 + IGV por venta. Empezar con transferencia, Yape y Plin evita esa comisión. *(Estimaciones del plan original; confirmar precios vigentes antes de contratar.)*
+
+## 3. Qué archivos van a la plataforma (y cuáles NO)
+
+- **Sí, cuando la plataforma esté lista:**
+  - Videos de cada clase (`08_video_final.mp4` y `08_video_final_4k.mp4` de `V01`–`V05` y `E01`–`E02`) → **a Bunny Stream**, nunca a este repositorio.
+  - Materiales por clase (`01_informe_apa.pdf`, `02_practica_5_preguntas.pdf`, `03_practica_extendida.pdf`, `04_slides_beamer.pdf`) → **al almacenamiento privado** desde el panel `/admin`.
+- **Nunca a GitHub:** `.env` ni ningún archivo con claves de API, `.venv/`, carpetas de compilación (`_build_4k/`), audios (`07_audio/`) ni ningún `.mp4`. El `.gitignore` de este repositorio ya bloquea varios de ellos.
+
+## 4. Prompt técnico para quien lo implemente
+
+Cuando toque construirlo, este es el encargo completo (pensado para pegarlo en un asistente de código dentro de este repositorio):
+
+```text
+Actúa como un arquitecto de software senior Full-Stack especialista en plataformas EdTech. Vamos a actualizar el sitio web actual de BackBone Academy (en este repositorio de GitHub) para añadir un módulo completo, seguro y fácil de administrar de Clases Asincrónicas para múltiples áreas (Microeconomía, Macroeconomía, Matemática, Econometría y futuros cursos).
+
+1. ARQUITECTURA (MANTENIENDO EL CÓDIGO EN GITHUB):
+- NO alojar videos MP4 ni PDFs privados dentro del repo de GitHub ni en carpetas públicas.
+- Stack: Next.js (App Router, TypeScript, Tailwind) desplegado en Cloudflare Pages o Vercel + Supabase (PostgreSQL con RLS estricto, Auth y Storage privado para PDFs y comprobantes) + Bunny Stream (o Cloudflare Stream) para streaming HD 1080p con HLS, Token Authentication y Domain Lock + Resend para correos transaccionales.
+- Mantener la estética oscura sobria de BackBone Academy (#080A0F fondo, #10141D paneles, #EAEFF5 texto, acentos #5D9CD4 azul, #D8B35B oro, #5BB58E verde).
+
+2. MODELO DE DATOS MULTI-CURSO (100 % EDITABLE DESDE PANEL ADMIN):
+- categories: áreas (Microeconomía, Macroeconomía, Matemática, etc.) con orden y estado.
+- instructors: perfil de profesores (nombre, foto, universidad/especialidad, bio, experiencia CEU/PEU), asignables a cursos o clases.
+- courses: título, slug, categoría, descripción, precio (PEN/USD), portada, tráiler opcional, instructores, estado draft/published.
+- sections: secciones ordenadas por curso.
+- lessons: tipo ('core' para clase base o 'extra_proof' para Video Extra de Demostración), título humano limpio, duración, orden, is_free_preview, y video_provider_id (ID de Bunny/Cloudflare Stream).
+- lesson_resources: PDFs privados por clase (Informe Técnico APA, Práctica Corta 5 preguntas, Práctica Extendida 10 preguntas, Diapositivas 16:9).
+- enrollments y lesson_progress: matrículas activas/revocadas y progreso por clase.
+- reviews: reseñas verificadas (1–5 estrellas + comentario, solo alumnos con matrícula activa y al menos 1 clase vista, 1 reseña por curso, con moderación admin antes de publicar).
+- payment_orders: pagos por transferencia bancaria / Yape / Plin (código de pedido, usuario, curso, monto, método BCP/Interbank/BBVA/Yape/Plin, n.° operación, ruta privada del voucher, estado pending_review/approved/rejected).
+
+3. REPRODUCTOR HD 1080P SIN DESCARGA Y MATERIALES PROTEGIDOS:
+- El backend verifica matrícula activa (o is_free_preview) antes de emitir un token firmado temporal (10–15 min) para el stream HLS.
+- En el reproductor: calidad hasta 1080p, velocidades 0.75x–2x, guardado automático de progreso, controlsList="nodownload", bloqueo de clic derecho y marca de agua dinámica sutil con el email/ID del alumno moviéndose periódicamente para disuadir grabación de pantalla.
+- Los PDFs solo se descargan mediante Signed URLs de 60 segundos generadas en servidor tras verificar matrícula activa.
+
+4. FLUJO DE PAGOS POR TRANSFERENCIA / YAPE / PLIN (0 % COMISIÓN):
+- Checkout con código único de pedido y cuentas/CCI/QR configurables desde /admin (preparado para sumar pasarela con tarjeta como Culqi/Mercado Pago después).
+- El alumno sube su comprobante (JPG/PNG/WebP/PDF, máx. 5 MB) e ingresa el n.° de operación -> estado pending_review -> notificación al admin.
+- En /admin -> Pagos pendientes: el admin ve el voucher en visor privado y hace clic en "Aprobar y activar acceso" (o "Rechazar" con motivo). Al aprobar, en transacción atómica activa enrollment y envía correo automático con acceso al aula.
+
+5. PANEL ADMIN SENCILLO (/admin):
+- Crear/editar/ocultar/reordenar áreas, cursos, secciones y clases sin tocar código.
+- Subida directa de videos a Bunny Stream desde el formulario con barra de progreso y subida de PDFs por clase.
+- Gestión de instructores, bandeja de pagos con voucher, moderación de reseñas y edición de cuentas bancarias/QR.
+
+6. SEGURIDAD OBLIGATORIA:
+- Row Level Security (RLS) en TODAS las tablas; nadie puede consultar video_provider_id ni rutas de PDFs sin matrícula activa.
+- Verificación de rol admin siempre en backend/API.
+- Límite de 1–2 sesiones activas simultáneas por cuenta (anti-compartición).
+- Validación MIME y tamaño de archivos, rate limiting en auth/checkout/signed-urls, cabeceras HTTPS/HSTS/CSP y cero API keys en código cliente o GitHub.
+
+ENTREGABLE PASO A PASO:
+1) Primero audita la estructura actual de este repo y propón el plan de integración sin romper páginas existentes.
+2) Genera la migración SQL completa de Supabase (tablas, índices, triggers y políticas RLS).
+3) Implementa /cursos, /cursos/[slug], /aula/[curso], checkout por transferencia/Yape/Plin y el panel /admin.
+4) Incluye una guía o seed inicial para cargar Microeconomía I · Sección 1 (5 clases base + 2 Videos Extra de Demostración + sus PDFs).
+```
+
+## Puntos a decidir antes de empezar
+
+1. **Paleta:** el prompt usa `#080A0F` / `#5D9CD4` / oro; el manual de marca y los logos usan azul noche `#18233A` y pizarra `#5A7BB0` (ver `recursos/README.md`). Hay que elegir una.
+2. **Logo oficial:** `recursos/01-logo-nuevo/` (azul noche) o `recursos/01-logo-nuevo/01-logo-v2/` (con índigo).
+3. **Repositorio público o privado:** hoy este repositorio es público y lo sirve GitHub Pages. El plan recomienda pasar el código de la plataforma a un repositorio privado.
+4. **Datos de la Sección 1:** títulos, duraciones y nombres de los 7 videos y sus PDFs los tiene Edu; se puede preparar un `seed_seccion1.json` cuando toque.

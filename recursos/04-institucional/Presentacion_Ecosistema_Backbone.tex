@@ -1,0 +1,915 @@
+% !TeX program = pdflatex
+% ==============================================================================
+%  Ecosistema Backbone: Arquitectura Institucional y Estratégica
+%  Presentación Ejecutiva en LaTeX Beamer (Formato 16:9)
+%  Backbone & Backbone Academy — Trujillo, Perú — Diciembre de 2026
+% ==============================================================================
+
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[sfdefault,scaled=0.82]{inter}
+\usepackage{microtype}
+\usepackage{ragged2e}
+
+% Evitar cortes de palabra incómodos en diapositivas
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+% --- Gráficos, diagramas y tablas ---
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fontawesome5}
+
+% ==============================================================================
+%  PALETA CORPORATIVA BACKBONE
+% ==============================================================================
+\definecolor{bbNavy}{HTML}{18233A}       % Azul Noche (Primario)
+\definecolor{bbNavyDeep}{HTML}{101829}   % Azul Profundo (Paneles oscuros)
+\definecolor{bbNavySoft}{HTML}{223250}   % Azul Noche Elevado (Badges oscuros)
+\definecolor{bbSlate}{HTML}{5A7BB0}      % Azul Pizarra (Secundario / Acento)
+\definecolor{bbSlateDark}{HTML}{335182}  % Azul Pizarra Oscuro
+\definecolor{bbSlateTint}{HTML}{E9EFF7}  % Tinte suave de Azul Pizarra
+\definecolor{bbCream}{HTML}{F3F1EB}      % Crema / Piedra (Fondo claro)
+\definecolor{bbSand}{HTML}{DDD8CC}       % Borde / Divisor cálido
+\definecolor{bbWhite}{HTML}{FFFFFF}      % Blanco puro (Superficie tarjetas)
+\definecolor{bbInk}{HTML}{1E293B}        % Texto principal
+\definecolor{bbMuted}{HTML}{526075}      % Texto secundario
+
+% ==============================================================================
+%  CONFIGURACIÓN BASE DE BEAMER
+% ==============================================================================
+\usetheme{default}
+\usecolortheme{default}
+
+\setbeamersize{text margin left=0.95cm, text margin right=0.95cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamercolor{background canvas}{bg=bbCream}
+\setbeamercolor{normal text}{fg=bbInk, bg=bbCream}
+\setbeamercolor{structure}{fg=bbNavy}
+\setbeamercolor{frametitle}{fg=bbNavy}
+\setbeamercolor{itemize item}{fg=bbSlate}
+\setbeamercolor{itemize subitem}{fg=bbNavy}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny\faSquare}}
+
+% Variable auxiliar para etiqueta de sección en el encabezado
+\newcommand{\slidekicker}{}
+\newcommand{\setkicker}[1]{\renewcommand{\slidekicker}{#1}}
+
+% --- Encabezado personalizado (Frametitle) ---
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.36cm,dp=0pt]{frametitle}%
+    \begin{tikzpicture}[remember picture, overlay]
+      % Barra superior delgada de marca
+      \fill[bbNavy] (current page.north west) rectangle ([yshift=-0.10cm]current page.north east);
+      % Kicker (sección)
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{7.5}{9}\selectfont\bfseries, text=bbSlate]
+        at ([xshift=0.95cm, yshift=-0.28cm]current page.north west) {\MakeUppercase{\slidekicker}};
+      % Título principal del slide (ancho controlado para respetar el isotipo)
+      \node[anchor=north west, inner sep=0pt, text width=12.6cm, align=left,
+            font=\fontsize{15.5}{18}\selectfont\bfseries, text=bbNavy]
+        at ([xshift=0.95cm, yshift=-0.60cm]current page.north west) {\insertframetitle};
+      % Isotipo corporativo a la derecha
+      \node[anchor=north east, inner sep=0pt]
+        at ([xshift=-0.95cm, yshift=-0.30cm]current page.north east)
+        {\includegraphics[height=0.76cm]{assets/backbone-isotipo-azul.pdf}};
+      % Línea divisoria horizontal con acento
+      \draw[bbSand, line width=0.6pt]
+        ([xshift=0.95cm, yshift=-1.26cm]current page.north west) --
+        ([xshift=-0.95cm, yshift=-1.26cm]current page.north east);
+      \draw[bbSlate, line width=1.6pt]
+        ([xshift=0.95cm, yshift=-1.26cm]current page.north west) --
+        ([xshift=2.85cm, yshift=-1.26cm]current page.north west);
+    \end{tikzpicture}%
+  \end{beamercolorbox}%
+  \vspace*{0.06cm}%
+}
+
+% --- Pie de página personalizado (Footline) ---
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[bbSand, line width=0.5pt]
+      ([xshift=0.95cm, yshift=0.58cm]current page.south west) --
+      ([xshift=-0.95cm, yshift=0.58cm]current page.south east);
+    \node[anchor=west, inner sep=0pt, font=\fontsize{7.5}{9}\selectfont, text=bbMuted]
+      at ([xshift=0.95cm, yshift=0.30cm]current page.south west)
+      {\textbf{\color{bbNavy}Ecosistema Backbone} \;\textbar\; Arquitectura Institucional y Estratégica \;\textbar\; Trujillo, Perú};
+    \node[anchor=east, inner sep=0pt, font=\fontsize{7.5}{9}\selectfont\bfseries, text=bbNavy]
+      at ([xshift=-0.95cm, yshift=0.30cm]current page.south east)
+      {\insertframenumber\;/\;\inserttotalframenumber};
+  \end{tikzpicture}%
+  \vspace{0.54cm}%
+}
+
+% ==============================================================================
+%  ESTILOS DE TARJETAS (tcolorbox)
+% ==============================================================================
+\tcbset{
+  bbcard/.style={
+    enhanced,
+    colback=bbWhite,
+    colframe=bbSand,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    boxsep=0pt,
+    before upper={\raggedright\setlength{\parskip}{0pt}}
+  },
+  bbcardaccent/.style={
+    bbcard,
+    borderline west={2.6pt}{0pt}{bbSlate}
+  },
+  bbcardnavy/.style={
+    enhanced,
+    colback=bbNavy,
+    colframe=bbNavy,
+    coltext=bbCream,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    boxsep=0pt,
+    before upper={\raggedright\setlength{\parskip}{0pt}}
+  },
+  bbbanner/.style={
+    enhanced,
+    colback=bbNavy,
+    colframe=bbNavy,
+    coltext=bbWhite,
+    boxrule=0pt,
+    arc=3pt,
+    borderline west={3.5pt}{0pt}{bbSlate},
+    left=11pt, right=11pt, top=6pt, bottom=6pt,
+    boxsep=0pt,
+    before upper={\raggedright\setlength{\parskip}{0pt}}
+  },
+  bbpill/.style={
+    enhanced,
+    nobeforeafter,
+    tcbox raise base,
+    colback=bbSlateTint,
+    colframe=bbSlate!45,
+    coltext=bbNavy,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=5.5pt, right=5.5pt, top=2.4pt, bottom=2.4pt,
+    boxsep=0pt,
+    fontupper=\fontsize{7.5}{9}\selectfont\bfseries
+  }
+}
+
+% Helpers para etiquetas / pills
+\newcommand{\bbtag}[1]{\tcbox[bbpill]{#1}}
+\newcommand{\bbtagdark}[1]{%
+  \tcbox[enhanced, nobeforeafter, tcbox raise base, colback=bbNavySoft, colframe=bbSlate!65,
+         coltext=bbCream, boxrule=0.4pt, arc=2pt, left=5.5pt, right=5.5pt, top=2.4pt, bottom=2.4pt,
+         boxsep=0pt, fontupper=\fontsize{7.5}{9}\selectfont\bfseries]{#1}%
+}
+
+% Metadatos del PDF
+\title{Ecosistema Backbone: Arquitectura Institucional y Estratégica}
+\subtitle{Marco de Misión, Visión, Valores Corporativos y Unidades de Negocio}
+\author{Backbone \& Backbone Academy}
+\institute{Trujillo, Perú}
+\date{Diciembre de 2026}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: PORTADA INSTITUCIONAL (OSCURA)
+% ------------------------------------------------------------------------------
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo completo Azul Noche
+    \fill[bbNavy] (current page.south west) rectangle (current page.north east);
+
+    % Panel geométrico derecho (arquitectura estructural sutil)
+    \fill[bbNavyDeep] ([xshift=-5.0cm]current page.north east) rectangle (current page.south east);
+    \draw[bbSlate, opacity=0.30, line width=0.8pt]
+      ([xshift=-5.0cm]current page.north east) -- ([xshift=-5.0cm]current page.south east);
+
+    % Retícula arquitectónica tenue en panel derecho
+    \foreach \x in {0.65, 1.45, 2.25, 3.05, 3.85, 4.65} {
+      \draw[bbSlate, opacity=0.10, line width=0.5pt]
+        ([xshift=-\x cm]current page.north east) -- ([xshift=-\x cm]current page.south east);
+    }
+    \foreach \y in {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0} {
+      \draw[bbSlate, opacity=0.10, line width=0.5pt]
+        ([xshift=-5.0cm, yshift=-\y cm]current page.north east) -- ([yshift=-\y cm]current page.north east);
+    }
+
+    % Isotipo grande centrado en el panel derecho
+    \node[anchor=center] (logoR) at ([xshift=-2.50cm, yshift=0.45cm]current page.east)
+      {\includegraphics[height=3.45cm]{assets/backbone-isotipo-blanco.pdf}};
+
+    % Pie del panel derecho (lema estructural)
+    \node[below=0.50cm of logoR, text width=4.0cm, align=center,
+          font=\fontsize{7.8}{11.5}\selectfont\bfseries, text=bbSlate!85]
+      {\MakeUppercase{Datos \;\textbullet\; Rigor Económico}\\[2pt]\MakeUppercase{Talento de Élite}};
+
+    % Franja lateral izquierda de acento
+    \fill[bbSlate] (current page.north west) rectangle ([xshift=0.22cm]current page.south west);
+
+    % Contenido textual principal
+    \node[anchor=north west, fill=bbNavySoft, draw=bbSlate!65, line width=0.6pt,
+          rounded corners=2pt, inner xsep=8pt, inner ysep=4pt,
+          font=\fontsize{7.8}{9}\selectfont\bfseries, text=bbCream]
+      (badge) at ([xshift=1.15cm, yshift=-1.20cm]current page.north west)
+      {\MakeUppercase{Documento Institucional}};
+
+    \node[below=0.52cm of badge.south west, anchor=north west, text width=9.4cm, align=left,
+          inner sep=0pt, font=\fontsize{26.5}{30}\selectfont\bfseries, text=bbWhite]
+      (title) {Ecosistema Backbone};
+
+    \node[below=0.26cm of title.south west, anchor=north west, text width=9.2cm, align=left,
+          inner sep=0pt, font=\fontsize{15.5}{20}\selectfont\bfseries, text=bbSlate!85]
+      (sub) {Arquitectura Institucional y Estratégica};
+
+    \draw[bbSlate, line width=2pt]
+      ([yshift=-0.38cm]sub.south west) -- ([xshift=2.8cm, yshift=-0.38cm]sub.south west);
+
+    \node[below=0.72cm of sub.south west, anchor=north west, text width=9.1cm, align=left,
+          inner sep=0pt, font=\fontsize{10.8}{15.5}\selectfont, text=bbCream!90]
+      (desc) {Marco de Misión, Visión, Valores Corporativos y Unidades de Negocio};
+
+    % Metadatos inferiores
+    \draw[bbSlate, opacity=0.35, line width=0.5pt]
+      ([xshift=1.15cm, yshift=1.55cm]current page.south west) --
+      ([xshift=10.1cm, yshift=1.55cm]current page.south west);
+
+    \node[anchor=west, inner sep=0pt, font=\fontsize{10}{12}\selectfont\bfseries, text=bbWhite]
+      at ([xshift=1.15cm, yshift=1.08cm]current page.south west)
+      {Backbone \& Backbone Academy};
+
+    \node[anchor=west, inner sep=0pt, font=\fontsize{8.8}{11}\selectfont, text=bbCream!75]
+      at ([xshift=1.15cm, yshift=0.66cm]current page.south west)
+      {Trujillo, Perú \;\textbar\; Diciembre de 2026};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: ESTRUCTURA / AGENDA DE LA PRESENTACIÓN
+% ------------------------------------------------------------------------------
+\setkicker{Mapa Estratégico}
+\begin{frame}{Estructura del Documento Institucional}
+  \vspace{-0.24cm}
+  {\fontsize{8.6}{11.5}\selectfont\color{bbMuted}\raggedright
+    Marco rector que articula la identidad corporativa, los principios operativos, las unidades de negocio y la hoja de ruta inicial del ecosistema.\par}
+
+  \vspace{0.24cm}
+  \begin{tikzpicture}
+    \node[anchor=north west, inner sep=0pt] (c1) at (0,0) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=2.45cm, top=7pt, bottom=7pt]
+        {\fontsize{13.5}{15}\selectfont\bfseries\color{bbSlate} 01\par}
+        \vspace{2pt}
+        {\fontsize{9.8}{11.8}\selectfont\bfseries\color{bbNavy} Identidad del Ecosistema (Nivel Matriz)\par}
+        \vspace{4pt}
+        {\fontsize{7.9}{10.8}\selectfont\color{bbMuted}
+          Arquitectura corporativa de dos niveles, Misión Matriz y Visión de largo plazo para Latinoamérica.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] (c2) at (7.22cm,0) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=2.45cm, top=7pt, bottom=7pt]
+        {\fontsize{13.5}{15}\selectfont\bfseries\color{bbSlate} 02\par}
+        \vspace{2pt}
+        {\fontsize{9.8}{11.8}\selectfont\bfseries\color{bbNavy} Valores Corporativos\par}
+        \vspace{4pt}
+        {\fontsize{7.9}{10.8}\selectfont\color{bbMuted}
+          Cinco reglas operativas indivisibles que rigen el talento, la tecnología y la relación con clientes y aliados.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] (c3) at (0,-2.70cm) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=2.45cm, top=7pt, bottom=7pt]
+        {\fontsize{13.5}{15}\selectfont\bfseries\color{bbSlate} 03\par}
+        \vspace{2pt}
+        {\fontsize{9.8}{11.8}\selectfont\bfseries\color{bbNavy} Arquitectura de Unidades de Negocio\par}
+        \vspace{4pt}
+        {\fontsize{7.9}{10.8}\selectfont\color{bbMuted}
+          \textbf{Backbone} (3 capas tecnológicas y analíticas) y \textbf{Backbone Academy} (capital humano y filtro de talento).\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] (c4) at (7.22cm,-2.70cm) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=2.45cm, top=7pt, bottom=7pt]
+        {\fontsize{13.5}{15}\selectfont\bfseries\color{bbSlate} 04\par}
+        \vspace{2pt}
+        {\fontsize{9.8}{11.8}\selectfont\bfseries\color{bbNavy} Sinergia y Objetivo Estratégico (Fase 1)\par}
+        \vspace{4pt}
+        {\fontsize{7.9}{10.8}\selectfont\color{bbMuted}
+          Ciclo de retroalimentación continua entre divisiones y posicionamiento inicial desde Trujillo y la UNT.\par}
+      \end{tcolorbox}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: IDENTIDAD DEL ECOSISTEMA — ARQUITECTURA DE DOS NIVELES
+% ------------------------------------------------------------------------------
+\setkicker{01 \;\textbar\; Identidad del Ecosistema}
+\begin{frame}{Arquitectura Corporativa de Dos Niveles}
+  \vspace{-0.28cm}
+  \centering
+  \begin{tikzpicture}
+    % Nivel 1: Matriz
+    \node[draw=bbNavy, fill=bbNavy, rounded corners=4pt, text width=13.35cm,
+          inner xsep=13pt, inner ysep=8pt, align=left] (matriz) at (0,0) {
+      \begin{minipage}{\linewidth}
+        \raggedright\setlength{\parskip}{0pt}
+        {\fontsize{7.3}{8.5}\selectfont\bfseries\color{bbSlate!85}\MakeUppercase{Nivel 1 \;\textbullet\; Nivel Matriz (Gobierno e Identidad Común)}\par}
+        \vspace{3pt}
+        {\fontsize{11.8}{13.5}\selectfont\bfseries\color{bbWhite} Ecosistema Backbone\par}
+        \vspace{4pt}
+        {\fontsize{8.3}{11.4}\selectfont\color{bbCream!92}
+          Ambas divisiones comparten una \textbf{única visión de largo plazo}, una \textbf{misión paraguas} y un mismo \textbf{código de valores culturales} que garantizan coherencia técnica y operativa en todo el ecosistema.\par}
+      \end{minipage}
+    };
+
+    % Etiqueta de transición Nivel 2
+    \node[below=0.28cm of matriz, fill=bbSlateTint, draw=bbSlate, rounded corners=9pt, line width=0.7pt,
+          inner xsep=10pt, inner ysep=2.8pt, font=\fontsize{7.3}{8.5}\selectfont\bfseries, text=bbNavy]
+      (midtag) {\MakeUppercase{Nivel 2 \;\textbullet\; Unidades de Negocio (Misiones Operativas Específicas)}};
+
+    % Conector superior
+    \draw[bbSlate, line width=1.2pt] (matriz.south) -- (midtag.north);
+
+    % Unidad 1: Backbone
+    \node[below=0.44cm of midtag.south, xshift=-3.58cm, anchor=north,
+          draw=bbSand, fill=bbWhite, rounded corners=4pt, text width=6.28cm,
+          minimum height=2.35cm, inner xsep=12pt, inner ysep=8pt]
+      (u1) {
+      \begin{minipage}{\linewidth}
+        \raggedright\setlength{\parskip}{0pt}
+        {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate}\faServer\;\;\MakeUppercase{Unidad Empresarial}\par}
+        \vspace{3pt}
+        {\fontsize{11.0}{12.8}\selectfont\bfseries\color{bbNavy} Backbone\par}
+        \vspace{1pt}
+        {\fontsize{8.0}{9.8}\selectfont\bfseries\color{bbMuted} Infraestructura y Analítica\par}
+        \vspace{5pt}
+        {\fontsize{8.1}{11.2}\selectfont\color{bbInk}
+          Despliega soluciones de ingeniería de datos, econometría aplicada e inteligencia de decisiones orientadas a negocios y empresas.\par}
+      \end{minipage}
+    };
+    \fill[bbNavy] (u1.north west) rectangle ([yshift=-0.09cm]u1.north east);
+
+    % Unidad 2: Backbone Academy
+    \node[below=0.44cm of midtag.south, xshift=3.58cm, anchor=north,
+          draw=bbSand, fill=bbWhite, rounded corners=4pt, text width=6.28cm,
+          minimum height=2.35cm, inner xsep=12pt, inner ysep=8pt]
+      (u2) {
+      \begin{minipage}{\linewidth}
+        \raggedright\setlength{\parskip}{0pt}
+        {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate}\faGraduationCap\;\;\MakeUppercase{Unidad de Talento}\par}
+        \vspace{3pt}
+        {\fontsize{11.0}{12.8}\selectfont\bfseries\color{bbNavy} Backbone Academy\par}
+        \vspace{1pt}
+        {\fontsize{8.0}{9.8}\selectfont\bfseries\color{bbMuted} Capital Humano y Filtro de Talento\par}
+        \vspace{5pt}
+        {\fontsize{8.1}{11.2}\selectfont\color{bbInk}
+          Forma, evalúa y proyecta talento económico y analítico de alto nivel mediante estándares de mérito verificable.\par}
+      \end{minipage}
+    };
+    \fill[bbSlate] (u2.north west) rectangle ([yshift=-0.09cm]u2.north east);
+
+    % Conectores ortogonales hacia ambas unidades
+    \draw[bbSlate, line width=1.2pt, -{Stealth[length=2.2mm]}]
+      (midtag.south) -- ++(0,-0.18) -| (u1.north);
+    \draw[bbSlate, line width=1.2pt, -{Stealth[length=2.2mm]}]
+      (midtag.south) -- ++(0,-0.18) -| (u2.north);
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: MISIÓN MATRIZ Y VISIÓN MATRIZ
+% ------------------------------------------------------------------------------
+\setkicker{01 \;\textbar\; Identidad del Ecosistema (Nivel Matriz)}
+\begin{frame}{Propósito Matriz: Misión y Visión}
+  \vspace{-0.18cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    % Columna izquierda: Misión Matriz (Tarjeta Oscura)
+    \begin{column}{0.485\textwidth}
+      \begin{tcolorbox}[bbcardnavy, height=5.22cm, borderline north={3pt}{0pt}{bbSlate},
+                        left=13pt, right=13pt, top=11pt, bottom=11pt]
+        {\fontsize{7.6}{9}\selectfont\bfseries\color{bbSlate!85}\faBullseye\;\;\MakeUppercase{1.1 \;\textbar\; Misión Matriz}\par}
+        \vspace{10pt}
+        {\fontsize{12.4}{17.2}\selectfont\bfseries\color{bbWhite}
+          ``Integrar datos, rigor económico y talento de élite para transformar cómo deciden las empresas.''\par}
+        \vspace{10pt}
+        {\color{bbSlate!55}\hrule height 0.5pt}\par
+        \vspace{8pt}
+        {\fontsize{7.8}{10.8}\selectfont\color{bbCream!82}
+          Pilares indivisibles que articulan el propósito paraguas del ecosistema:\par}
+        \vspace{7pt}
+        \bbtagdark{Datos}\;\,\bbtagdark{Rigor Económico}\;\,\bbtagdark{Talento de Élite}
+      \end{tcolorbox}
+    \end{column}
+    % Columna derecha: Visión Matriz (Tarjeta Clara con Acento)
+    \begin{column}{0.485\textwidth}
+      \begin{tcolorbox}[bbcard, height=5.22cm, borderline north={3pt}{0pt}{bbNavy},
+                        left=13pt, right=13pt, top=11pt, bottom=11pt]
+        {\fontsize{7.6}{9}\selectfont\bfseries\color{bbSlate}\faCompass\;\;\MakeUppercase{1.2 \;\textbar\; Visión Matriz}\par}
+        \vspace{7pt}
+        {\fontsize{9.4}{13.0}\selectfont\bfseries\color{bbNavy}
+          ``Ser el estándar de inteligencia de decisiones y la cantera de talento analítico referente de Latinoamérica, demostrando que la excelencia técnica se construye desde cualquier región.''\par}
+        \vspace{7pt}
+        {\color{bbSand}\hrule height 0.6pt}\par
+        \vspace{6pt}
+        {\fontsize{7.8}{10.2}\selectfont\color{bbMuted}
+          Horizonte estratégico de posicionamiento regional e internacional:\par}
+        \vspace{5pt}
+        \bbtag{Estándar Latam}\;\,\bbtag{Excelencia Descentralizada}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: VALORES CORPORATIVOS (5 PRINCIPIOS INDIVISIBLES)
+% ------------------------------------------------------------------------------
+\setkicker{02 \;\textbar\; Valores Corporativos}
+\begin{frame}{Cinco Reglas Operativas del Ecosistema}
+  \vspace{-0.26cm}
+  {\fontsize{8.3}{11.0}\selectfont\color{bbMuted}\raggedright
+    Principios compartidos de manera indivisible por todo el ecosistema: rigen la selección de talento, el diseño tecnológico y la relación con clientes y aliados.\par}
+
+  \vspace{0.14cm}
+  \begin{tikzpicture}
+    % Fila superior: 3 valores
+    \node[anchor=north west, inner sep=0pt] at (0,0) {
+      \begin{tcolorbox}[bbcard, width=4.48cm, height=2.76cm, borderline north={2.4pt}{0pt}{bbNavy}, left=8.5pt, right=8.5pt, top=6pt, bottom=6pt]
+        {\fontsize{7.1}{8.5}\selectfont\bfseries\color{bbSlate} 01 \;\faCheckDouble\par}
+        \vspace{2pt}
+        {\fontsize{8.8}{10.6}\selectfont\bfseries\color{bbNavy} Rigor sin atajos\par}
+        \vspace{3.5pt}
+        {\fontsize{7.2}{9.8}\selectfont\color{bbInk}
+          Toda recomendación, modelo o enseñanza se respalda en datos verificables, teoría sólida y evidencia empírica. Si un resultado no puede medirse ni demostrarse, no se afirma.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (4.76cm,0) {
+      \begin{tcolorbox}[bbcard, width=4.48cm, height=2.76cm, borderline north={2.4pt}{0pt}{bbSlate}, left=8.5pt, right=8.5pt, top=6pt, bottom=6pt]
+        {\fontsize{7.1}{8.5}\selectfont\bfseries\color{bbSlate} 02 \;\faAward\par}
+        \vspace{2pt}
+        {\fontsize{8.8}{10.6}\selectfont\bfseries\color{bbNavy} Meritocracia verificable\par}
+        \vspace{3.5pt}
+        {\fontsize{7.2}{9.8}\selectfont\color{bbInk}
+          El prestigio no se hereda ni se regala; se demuestra mediante desempeño medible y capacidades técnicas validadas.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (9.52cm,0) {
+      \begin{tcolorbox}[bbcard, width=4.48cm, height=2.76cm, borderline north={2.4pt}{0pt}{bbNavy}, left=8.5pt, right=8.5pt, top=6pt, bottom=6pt]
+        {\fontsize{7.1}{8.5}\selectfont\bfseries\color{bbSlate} 03 \;\faChartLine\par}
+        \vspace{2pt}
+        {\fontsize{8.7}{10.4}\selectfont\bfseries\color{bbNavy} Economía con los pies en la tierra\par}
+        \vspace{3.5pt}
+        {\fontsize{7.2}{9.8}\selectfont\color{bbInk}
+          La teoría y la tecnología de frontera solo generan valor cuando resuelven problemas reales de operación, costos, demanda y rentabilidad.\par}
+      \end{tcolorbox}
+    };
+
+    % Fila inferior: 2 valores amplios
+    \node[anchor=north west, inner sep=0pt] at (0,-2.94cm) {
+      \begin{tcolorbox}[bbcard, width=6.86cm, height=2.12cm, borderline west={2.8pt}{0pt}{bbSlate}, left=10pt, right=10pt, top=6pt, bottom=6pt]
+        {\fontsize{7.1}{8.5}\selectfont\bfseries\color{bbSlate} 04 \;\faGlobeAmericas\par}
+        \vspace{2pt}
+        {\fontsize{9.0}{10.6}\selectfont\bfseries\color{bbNavy} Descentralización del talento\par}
+        \vspace{3pt}
+        {\fontsize{7.4}{10.0}\selectfont\color{bbInk}
+          El alto rendimiento cuantitativo y técnico se construye con estándares nacionales e internacionales desde cualquier región del país.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (7.14cm,-2.94cm) {
+      \begin{tcolorbox}[bbcard, width=6.86cm, height=2.12cm, borderline west={2.8pt}{0pt}{bbNavy}, left=10pt, right=10pt, top=6pt, bottom=6pt]
+        {\fontsize{7.1}{8.5}\selectfont\bfseries\color{bbSlate} 05 \;\faSync*\par}
+        \vspace{2pt}
+        {\fontsize{9.0}{10.6}\selectfont\bfseries\color{bbNavy} Evolución continua\par}
+        \vspace{3pt}
+        {\fontsize{7.4}{10.0}\selectfont\color{bbInk}
+          Nuestra arquitectura tecnológica y nuestra malla formativa se actualizan al mismo ritmo con que evolucionan el mercado y la ciencia de datos.\par}
+      \end{tcolorbox}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: UNIDAD DE NEGOCIO 3.1 — BACKBONE (INFRAESTRUCTURA Y ANALÍTICA)
+% ------------------------------------------------------------------------------
+\setkicker{03 \;\textbar\; Arquitectura de Unidades de Negocio (3.1)}
+\begin{frame}{Backbone: Infraestructura y Analítica}
+  \vspace{-0.22cm}
+  % Banner de Misión Operativa
+  \begin{tcolorbox}[bbbanner]
+    {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate!85}\MakeUppercase{Misión Operativa}\par}
+    \vspace{2pt}
+    {\fontsize{10.2}{13.2}\selectfont\bfseries\color{bbWhite}
+      Construir la infraestructura de datos e inteligencia cuantitativa que gobierna las decisiones críticas de las empresas.\par}
+  \end{tcolorbox}
+
+  \vspace{0.20cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    % Izquierda: Propuesta y alcance
+    \begin{column}{0.465\textwidth}
+      \begin{tcolorbox}[bbcard, height=4.22cm, left=11pt, right=11pt, top=9pt, bottom=9pt]
+        {\fontsize{9.4}{11.5}\selectfont\bfseries\color{bbNavy}\faLayerGroup\;\; Cierre de Brecha Operativa\par}
+        \vspace{6pt}
+        {\fontsize{7.8}{10.6}\selectfont\color{bbInk}
+          Esta división cierra la brecha entre la \textbf{operación cotidiana} de los negocios —desde comercios locales hasta empresas medianas y grandes— y la \textbf{toma de decisiones basada en evidencia matemática}.\par}
+        \vspace{8pt}
+        {\color{bbSand}\hrule height 0.5pt}\par
+        \vspace{6pt}
+        {\fontsize{7.2}{8.6}\selectfont\bfseries\color{bbSlate}\MakeUppercase{Alcance Empresarial}\par}
+        \vspace{5pt}
+        \tcbox[bbpill, left=4.2pt, right=4.2pt, fontupper=\fontsize{6.9}{8.2}\selectfont\bfseries]{Comercios Locales}\hspace{3pt}%
+        \tcbox[bbpill, left=4.2pt, right=4.2pt, fontupper=\fontsize{6.9}{8.2}\selectfont\bfseries]{Medianas}\hspace{3pt}%
+        \tcbox[bbpill, left=4.2pt, right=4.2pt, fontupper=\fontsize{6.9}{8.2}\selectfont\bfseries]{Grandes Empresas}
+      \end{tcolorbox}
+    \end{column}
+
+    % Derecha: Diferenciador vs Consultoras Tradicionales (Diagrama TikZ)
+    \begin{column}{0.505\textwidth}
+      \begin{tcolorbox}[bbcard, height=4.22cm, left=10pt, right=10pt, top=10pt, bottom=10pt]
+        {\fontsize{9.6}{11.8}\selectfont\bfseries\color{bbNavy}\faBolt\;\; Diferenciador vs. Consultoras Tradicionales\par}
+        \vspace{10pt}
+        \centering
+        \begin{tikzpicture}[scale=0.77, every node/.style={transform shape}]
+          % Dos bloques convergentes
+          \node[draw=bbSlate, fill=bbSlateTint, rounded corners=3pt, text width=2.92cm,
+                minimum height=1.42cm, align=center, inner sep=5pt,
+                font=\fontsize{8.3}{10.4}\selectfont\bfseries, text=bbNavy]
+            (ds) at (-1.90, 0.94) {\faRobot\\[2pt]Capacidad Predictiva\\{\normalfont\fontsize{7.7}{9.5}\selectfont\color{bbMuted}Ciencia de Datos}};
+
+          \node[draw=bbNavy, fill=bbCream, rounded corners=3pt, text width=2.92cm,
+                minimum height=1.42cm, align=center, inner sep=5pt,
+                font=\fontsize{8.3}{10.4}\selectfont\bfseries, text=bbNavy]
+            (ec) at (1.90, 0.94) {\faBalanceScale\\[2pt]Rigor Económico\\{\normalfont\fontsize{7.7}{9.5}\selectfont\color{bbMuted}Economía Aplicada e Inferencia Causal}};
+
+          % Signo +
+          \node[circle, fill=bbSlate, text=bbWhite, inner sep=1.8pt, font=\fontsize{9.5}{9.5}\selectfont\bfseries]
+            at (0, 0.94) {+};
+
+          % Resultado posicionado limpiamente debajo
+          \node[draw=bbNavy, fill=bbNavy, rounded corners=3pt, text width=6.50cm,
+                minimum height=1.10cm, align=center, inner sep=6pt,
+                font=\fontsize{8.8}{11.2}\selectfont\bfseries, text=bbWhite]
+            (res) at (0, -0.82) {Arquitectura en 3 Capas Tecnológicas\\{\normalfont\fontsize{7.8}{10.0}\selectfont\color{bbCream!85}De operaciones dispersas a decisiones accionables con rigor causal}};
+
+          % Flechas limpias hacia el núcleo resultante
+          \draw[bbSlate, line width=1.1pt, -{Stealth[length=2.2mm]}] (ds.south) -- ++(0,-0.22) -| (-0.45, -0.26);
+          \draw[bbNavy, line width=1.1pt, -{Stealth[length=2.2mm]}] (ec.south) -- ++(0,-0.22) -| (0.45, -0.26);
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: TABLA 1 — CAPAS TECNOLÓGICAS Y ANALÍTICAS DE BACKBONE
+% ------------------------------------------------------------------------------
+\setkicker{03 \;\textbar\; Backbone: Infraestructura y Analítica}
+\begin{frame}{Capas Tecnológicas y Analíticas de Backbone}
+  \vspace{-0.22cm}
+  {\fontsize{8.6}{11.4}\selectfont\color{bbMuted}\raggedright
+    \textbf{Tabla 1:} Estructura de tres capas que transforma operaciones cotidianas en decisiones ejecutivas respaldadas en evidencia matemática.\par}
+
+  \vspace{0.16cm}
+  \begin{tikzpicture}
+    % Encabezados de columnas (ancho total = 14.0cm exacto)
+    \node[anchor=north west, fill=bbNavy, text=bbWhite, minimum width=3.35cm, minimum height=0.56cm,
+          align=left, text width=3.00cm, inner xsep=8pt, font=\fontsize{8.2}{9.5}\selectfont\bfseries]
+      (h1) at (0,0) {\MakeUppercase{Capa}};
+    \node[anchor=north west, fill=bbNavy, text=bbWhite, minimum width=5.75cm, minimum height=0.56cm,
+          align=left, text width=5.40cm, inner xsep=8pt, font=\fontsize{8.2}{9.5}\selectfont\bfseries]
+      (h2) at (3.43cm,0) {\MakeUppercase{Función Operativa}};
+    \node[anchor=north west, fill=bbNavy, text=bbWhite, minimum width=4.74cm, minimum height=0.56cm,
+          align=left, text width=4.39cm, inner xsep=8pt, font=\fontsize{8.2}{9.5}\selectfont\bfseries]
+      (h3) at (9.26cm,0) {\MakeUppercase{Tecnologías y Métodos}};
+
+    % --- CAPA 1 (altura uniforme: 1.30cm) ---
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=3.35cm, minimum height=1.30cm,
+          align=left, text width=2.95cm, inner xsep=10pt]
+      (r1c1) at (0,-0.66cm) {
+        {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate} CAPA 01}\\[2pt]
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbNavy} Captura e Ingeniería de Datos}
+      };
+    \fill[bbSlate] (r1c1.north west) rectangle ([xshift=0.11cm]r1c1.south west);
+
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=5.75cm, minimum height=1.30cm,
+          align=left, text width=5.40cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbInk]
+      (r1c2) at (3.43cm,-0.66cm) {
+        Convierte operaciones dispersas (ventas, inventarios, compras y precios) en bases de datos limpias, estructuradas y automatizadas.
+      };
+
+    \node[anchor=north west, fill=bbSlateTint!70, draw=bbSand, line width=0.5pt, minimum width=4.74cm, minimum height=1.30cm,
+          align=left, text width=4.39cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbNavy]
+      (r1c3) at (9.26cm,-0.66cm) {
+        Procesos \textbf{ETL}, \textbf{SQL}, bases de datos en la nube, integración de puntos de venta (\textbf{POS}) y \textbf{APIs}.
+      };
+
+    % --- CAPA 2 (altura uniforme: 1.48cm) ---
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=3.35cm, minimum height=1.48cm,
+          align=left, text width=2.95cm, inner xsep=10pt]
+      (r2c1) at (0,-2.14cm) {
+        {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate} CAPA 02}\\[2pt]
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbNavy} Modelamiento Predictivo y Causal}
+      };
+    \fill[bbSlateDark] (r2c1.north west) rectangle ([xshift=0.11cm]r2c1.south west);
+
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=5.75cm, minimum height=1.48cm,
+          align=left, text width=5.40cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbInk]
+      (r2c2) at (3.43cm,-2.14cm) {
+        Proyecta demanda futura, detecta quiebres de inventario, estima elasticidades de precio y evalúa el impacto real de decisiones comerciales.
+      };
+
+    \node[anchor=north west, fill=bbSlateTint!70, draw=bbSand, line width=0.5pt, minimum width=4.74cm, minimum height=1.48cm,
+          align=left, text width=4.39cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbNavy]
+      (r2c3) at (9.26cm,-2.14cm) {
+        Aprendizaje automático (\textit{Machine Learning}), series de tiempo, econometría aplicada e inferencia causal (\textbf{Python} y \textbf{R}).
+      };
+
+    % --- CAPA 3 (altura uniforme: 1.30cm) ---
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=3.35cm, minimum height=1.30cm,
+          align=left, text width=2.95cm, inner xsep=10pt]
+      (r3c1) at (0,-3.80cm) {
+        {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate} CAPA 03}\\[2pt]
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbNavy} Inteligencia de Decisiones}
+      };
+    \fill[bbNavy] (r3c1.north west) rectangle ([xshift=0.11cm]r3c1.south west);
+
+    \node[anchor=north west, fill=bbWhite, draw=bbSand, line width=0.5pt, minimum width=5.75cm, minimum height=1.30cm,
+          align=left, text width=5.40cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbInk]
+      (r3c2) at (3.43cm,-3.80cm) {
+        Traduce modelos cuantitativos complejos en tableros ejecutivos, simuladores de escenarios y alertas tempranas accionables.
+      };
+
+    \node[anchor=north west, fill=bbSlateTint!70, draw=bbSand, line width=0.5pt, minimum width=4.74cm, minimum height=1.30cm,
+          align=left, text width=4.39cm, inner xsep=8pt, font=\fontsize{8.3}{11.2}\selectfont, text=bbNavy]
+      (r3c3) at (9.26cm,-3.80cm) {
+        Inteligencia de negocios (\textbf{Power BI}), tableros a medida y reportes automatizados de gestión.
+      };
+
+    % Flechas limpias de progresión entre capas
+    \draw[bbSlate, line width=1.1pt, -{Stealth[length=2.0mm]}]
+      (r1c1.south) -- (r2c1.north);
+    \draw[bbNavy, line width=1.1pt, -{Stealth[length=2.0mm]}]
+      (r2c1.south) -- (r3c1.north);
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: UNIDAD DE NEGOCIO 3.2 — BACKBONE ACADEMY
+% ------------------------------------------------------------------------------
+\setkicker{03 \;\textbar\; Arquitectura de Unidades de Negocio (3.2)}
+\begin{frame}{Backbone Academy: Capital Humano y Filtro de Talento}
+  \vspace{-0.22cm}
+  % Banner superior con logo horizontal oficial de BackBone Academy
+  \begin{tcolorbox}[bbbanner]
+    \begin{minipage}{0.68\linewidth}
+      \raggedright\setlength{\parskip}{0pt}
+      {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate!85}\MakeUppercase{Misión Operativa}\par}
+      \vspace{2pt}
+      {\fontsize{10.2}{13.2}\selectfont\bfseries\color{bbWhite}
+        Formar, filtrar y proyectar al mejor talento económico y analítico del país.\par}
+    \end{minipage}\hfill
+    \begin{minipage}{0.28\linewidth}
+      \raggedleft
+      \includegraphics[height=0.72cm]{assets/backbone-academy-horizontal-blanco.pdf}
+    \end{minipage}
+  \end{tcolorbox}
+
+  \vspace{0.20cm}
+  % Tres columnas secuenciales: Especialización -> Filtro -> Impacto
+  \begin{tikzpicture}
+    \node[anchor=north west, inner sep=0pt] (p1) at (0,0) {
+      \begin{tcolorbox}[bbcard, width=4.34cm, height=4.16cm, borderline north={2.6pt}{0pt}{bbSlate}, left=10pt, right=10pt, top=9pt, bottom=9pt]
+        {\fontsize{12.5}{13}\selectfont\color{bbSlate}\faUserGraduate\par}
+        \vspace{5pt}
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbNavy} Especialización Rigurosa\par}
+        \vspace{5pt}
+        {\fontsize{7.7}{10.8}\selectfont\color{bbInk}
+          Funciona como un centro de especialización técnica de alto nivel para estudiantes y profesionales de \textbf{Economía}, \textbf{Ingeniería} y disciplinas afines.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] (p2) at (4.83cm,0) {
+      \begin{tcolorbox}[bbcard, width=4.34cm, height=4.16cm, borderline north={2.6pt}{0pt}{bbNavy}, left=10pt, right=10pt, top=9pt, bottom=9pt]
+        {\fontsize{12.5}{13}\selectfont\color{bbNavy}\faFilter\par}
+        \vspace{5pt}
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbNavy} Filtro de Mérito Verificable\par}
+        \vspace{5pt}
+        {\fontsize{7.7}{10.8}\selectfont\color{bbInk}
+          Más allá de la capacitación técnica, la academia opera como un \textbf{mecanismo de evaluación exigente} que valida capacidades reales mediante desempeño medible.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] (p3) at (9.66cm,0) {
+      \begin{tcolorbox}[bbcardnavy, width=4.34cm, height=4.16cm, borderline north={2.6pt}{0pt}{bbSlate}, left=10pt, right=10pt, top=9pt, bottom=9pt]
+        {\fontsize{12.5}{13}\selectfont\color{bbSlate!85}\faHandshake\par}
+        \vspace{5pt}
+        {\fontsize{9.2}{11.2}\selectfont\bfseries\color{bbWhite} Doble Impacto Estratégico\par}
+        \vspace{5pt}
+        {\fontsize{7.6}{10.6}\selectfont\color{bbCream!92}
+          \textbf{1.} Reduce los costos de selección para empresas aliadas y auspiciadoras.\par
+          \vspace{6pt}
+          \textbf{2.} Abastece de talento evaluado directamente a los proyectos propios de \textbf{Backbone}.\par}
+      \end{tcolorbox}
+    };
+
+    % Flechas entre los 3 bloques
+    \draw[bbSlate, line width=1.4pt, -{Stealth[length=2.3mm]}] (p1.east) -- (p2.west);
+    \draw[bbNavy, line width=1.4pt, -{Stealth[length=2.3mm]}] (p2.east) -- (p3.west);
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: SINERGIA DEL ECOSISTEMA (CICLO DE RETROALIMENTACIÓN)
+% ------------------------------------------------------------------------------
+\setkicker{04 \;\textbar\; Sinergia del Ecosistema}
+\begin{frame}{Modelo de Retroalimentación Continua}
+  \vspace{-0.22cm}
+  {\fontsize{8.8}{11.8}\selectfont\color{bbMuted}\raggedright
+    Ambas divisiones operan bajo un modelo de retroalimentación continua donde el negocio empresarial y la formación de élite se potencian mutuamente.\par}
+
+  \vspace{0.06cm}
+  \begin{center}
+  \begin{tikzpicture}
+    % Nodo izquierdo: Backbone
+    \node[draw=bbNavy, fill=bbNavy, rounded corners=5pt, text width=4.55cm,
+          minimum height=2.50cm, inner xsep=11pt, inner ysep=8.5pt, align=left]
+      (left) at (-4.35, 0) {
+      \begin{minipage}{\linewidth}
+        \raggedright
+        {\fontsize{7.4}{8.5}\selectfont\bfseries\color{bbSlate!85}\faServer\;\;\MakeUppercase{Unidad Empresarial}\par}
+        \vspace{2.5pt}
+        {\fontsize{12.2}{14}\selectfont\bfseries\color{bbWhite} Backbone\par}
+        \vspace{5pt}
+        {\fontsize{8.4}{11.8}\selectfont\color{bbCream!92}
+          \faAngleRight\;\; Genera \textbf{ingresos} sostenibles\\[3pt]
+          \faAngleRight\;\; Aporta \textbf{casos reales de negocio}\\[3pt]
+          \faAngleRight\;\; Crea \textbf{demanda directa} de especialistas\par}
+      \end{minipage}
+    };
+
+    % Nodo derecho: Backbone Academy
+    \node[draw=bbSlate, line width=1.1pt, fill=bbWhite, rounded corners=5pt, text width=4.55cm,
+          minimum height=2.50cm, inner xsep=11pt, inner ysep=8.5pt, align=left]
+      (right) at (4.35, 0) {
+      \begin{minipage}{\linewidth}
+        \raggedright
+        {\fontsize{7.4}{8.5}\selectfont\bfseries\color{bbSlate}\faGraduationCap\;\;\MakeUppercase{Capital Humano}\par}
+        \vspace{2.5pt}
+        {\fontsize{12.2}{14}\selectfont\bfseries\color{bbNavy} Backbone Academy\par}
+        \vspace{5pt}
+        {\fontsize{8.4}{11.8}\selectfont\color{bbInk}
+          \faAngleRight\;\; \textbf{Forma, filtra y valida} capital humano\\[3pt]
+          \faAngleRight\;\; Sostiene el \textbf{crecimiento técnico} de la firma\\[3pt]
+          \faAngleRight\;\; Construye \textbf{reputación institucional}\par}
+      \end{minipage}
+    };
+
+    % Núcleo central
+    \node[circle, draw=bbSand, fill=bbWhite, line width=1pt, minimum size=1.88cm, align=center,
+          font=\fontsize{7.8}{9.8}\selectfont\bfseries, text=bbNavy]
+      (core) at (0, 0) {\includegraphics[height=0.56cm]{assets/backbone-isotipo-azul.pdf}\\[3pt]Sinergia\\Continua};
+
+    % Flecha curva superior DESPEJADA (Backbone -> Academy)
+    \draw[bbSlate, line width=1.9pt, -{Stealth[length=3.0mm]}]
+      (left.north) .. controls (-3.8, 2.38) and (3.8, 2.38) .. (right.north);
+    \node[fill=bbSlateTint, draw=bbSlate!75, rounded corners=3pt, inner xsep=9pt, inner ysep=3.2pt,
+          font=\fontsize{7.9}{9.5}\selectfont\bfseries, text=bbNavy, align=center]
+      at (0, 2.18) {\faArrowRight\;\; Casos reales, demanda técnica y respaldo financiero};
+
+    % Flecha curva inferior DESPEJADA (Academy -> Backbone)
+    \draw[bbNavy, line width=1.9pt, -{Stealth[length=3.0mm]}]
+      (right.south) .. controls (3.8, -2.38) and (-3.8, -2.38) .. (left.south);
+    \node[fill=bbWhite, draw=bbNavy!65, rounded corners=3pt, inner xsep=9pt, inner ysep=3.2pt,
+          font=\fontsize{7.9}{9.5}\selectfont\bfseries, text=bbNavy, align=center]
+      at (0, -2.18) {\faArrowLeft\;\; Talento validado por mérito y reputación institucional};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: OBJETIVO ESTRATÉGICO DE CORTO PLAZO (FASE 1)
+% ------------------------------------------------------------------------------
+\setkicker{04 \;\textbar\; Objetivo Estratégico de Corto Plazo}
+\begin{frame}{Fase 1: Consolidación Regional y Referente Nacional}
+  \vspace{-0.22cm}
+  % Banner de foco geográfico e institucional
+  \begin{tcolorbox}[bbbanner]
+    {\fontsize{7.2}{8.5}\selectfont\bfseries\color{bbSlate!85}\MakeUppercase{4.1 \;\textbar\; Foco Estratégico Inicial}\par}
+    \vspace{2pt}
+    {\fontsize{10.1}{13.0}\selectfont\bfseries\color{bbWhite}
+      Posicionar a Trujillo y a la Universidad Nacional de Trujillo (UNT) entre los principales referentes nacionales en Economía.\par}
+  \end{tcolorbox}
+
+  \vspace{0.18cm}
+  % 4 ejes de ejecución de la Fase 1 (grid 2x2)
+  \begin{tikzpicture}
+    \node[anchor=north west, inner sep=0pt] at (0,0) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=1.92cm, left=10pt, right=10pt, top=6.5pt, bottom=6.5pt]
+        {\fontsize{7.6}{9.0}\selectfont\bfseries\color{bbSlate}\faUniversity\;\; 01 \;\textbar\; POSICIONAMIENTO NACIONAL\par}
+        \vspace{4.5pt}
+        {\fontsize{7.8}{10.8}\selectfont\color{bbInk}
+          Elevar el estándar académico y cuantitativo de \textbf{Trujillo} y la \textbf{UNT} para consolidarlos como referentes nacionales en Economía.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (7.18cm,0) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=1.92cm, left=10pt, right=10pt, top=6.5pt, bottom=6.5pt]
+        {\fontsize{7.6}{9.0}\selectfont\bfseries\color{bbSlate}\faTrophy\;\; 02 \;\textbar\; INGRESO CONSTANTE A LOS CEU\par}
+        \vspace{4.5pt}
+        {\fontsize{7.8}{10.8}\selectfont\color{bbInk}
+          Impulsar el ingreso sostenido de estudiantes a los \textbf{Cursos de Extensión Universitaria (CEU)} del Estado peruano.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (0,-2.12cm) {
+      \begin{tcolorbox}[bbcardaccent, width=6.82cm, height=1.92cm, left=10pt, right=10pt, top=6.5pt, bottom=6.5pt]
+        {\fontsize{7.6}{9.0}\selectfont\bfseries\color{bbSlate}\faRoute\;\; 03 \;\textbar\; RUTA TEMPRANA DE ESPECIALIZACIÓN\par}
+        \vspace{4.5pt}
+        {\fontsize{7.8}{10.8}\selectfont\color{bbInk}
+          Difundir esta trayectoria de especialización económica y analítica desde los \textbf{primeros ciclos académicos}.\par}
+      \end{tcolorbox}
+    };
+
+    \node[anchor=north west, inner sep=0pt] at (7.18cm,-2.12cm) {
+      \begin{tcolorbox}[bbcardnavy, width=6.82cm, height=1.92cm, borderline west={3pt}{0pt}{bbSlate}, left=10pt, right=10pt, top=6.5pt, bottom=6.5pt]
+        {\fontsize{7.6}{9.0}\selectfont\bfseries\color{bbSlate!85}\faShield*\;\; 04 \;\textbar\; VALIDACIÓN DEL FILTRO DE TALENTO\par}
+        \vspace{4.5pt}
+        {\fontsize{7.8}{10.8}\selectfont\color{bbCream!92}
+          Validar a \textbf{Backbone Academy} como el filtro técnico de talento más confiable del \textbf{norte del país}.\par}
+      \end{tcolorbox}
+    };
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: CIERRE INSTITUCIONAL (OSCURA)
+% ------------------------------------------------------------------------------
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Fondo completo Azul Noche
+    \fill[bbNavy] (current page.south west) rectangle (current page.north east);
+
+    % Marco arquitectónico sutil
+    \draw[bbSlate, opacity=0.22, line width=0.7pt]
+      ([xshift=0.72cm, yshift=-0.72cm]current page.north west) rectangle
+      ([xshift=-0.72cm, yshift=0.72cm]current page.south east);
+
+    % Barra superior de acento
+    \fill[bbSlate] (current page.north west) rectangle ([yshift=-0.16cm]current page.north east);
+
+    % Cadena centrada con posicionamiento relativo limpio
+    \node[anchor=north] (cLogo) at ([yshift=-1.12cm]current page.north)
+      {\includegraphics[height=1.58cm]{assets/backbone-isotipo-blanco.pdf}};
+
+    \node[below=0.36cm of cLogo, font=\fontsize{21}{24}\selectfont\bfseries, text=bbWhite]
+      (cTitle) {Ecosistema Backbone};
+
+    \draw[bbSlate, line width=1.8pt]
+      ([xshift=-1.55cm, yshift=-0.22cm]cTitle.south) --
+      ([xshift=1.55cm, yshift=-0.22cm]cTitle.south);
+
+    \node[below=0.52cm of cTitle, text width=11.4cm, align=center,
+          font=\fontsize{12.0}{17.5}\selectfont, text=bbCream!95]
+      (cQuote) {Integrar datos, rigor económico y talento de élite para transformar cómo deciden las empresas.};
+
+    \node[below=0.22cm of cQuote, text width=11.4cm, align=center,
+          font=\fontsize{10.2}{14.0}\selectfont\bfseries, text=bbSlate!85]
+      (cSub) {Demostrando que la excelencia técnica se construye desde cualquier región.};
+
+    % Separador sutil antes del pie
+    \draw[bbSlate, opacity=0.28, line width=0.5pt]
+      ([xshift=-3.6cm, yshift=1.88cm]current page.south) --
+      ([xshift=3.6cm, yshift=1.88cm]current page.south);
+
+    % Pie institucional
+    \node[anchor=south, font=\fontsize{9.2}{11.5}\selectfont\bfseries, text=bbWhite]
+      at ([yshift=1.34cm]current page.south)
+      {Backbone \;\textbar\; Backbone Academy};
+
+    \node[anchor=south, font=\fontsize{8.2}{10.5}\selectfont, text=bbCream!70]
+      at ([yshift=0.96cm]current page.south)
+      {Trujillo, Perú \;\textbullet\; Diciembre de 2026};
+  \end{tikzpicture}
+\end{frame}
+
+% ==============================================================================
+\end{document}
+% ==============================================================================
