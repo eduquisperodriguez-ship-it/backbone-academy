@@ -10,7 +10,8 @@ Guía para el compañero que va a construir la nueva plataforma de BackBone Acad
 
 ## 2. Reglas
 
-- **La página publicada no se toca.** La rama `main` es la web que hoy ve la gente en GitHub Pages. Trabaja en tu propia rama (o en el repositorio que Edu indique) y entrega cada avance como *pull request* para que Edu lo revise.
+- **La plataforma se construye en un repositorio nuevo y privado** de la cuenta de Edu (`backbone-plataforma`), no en este. Este repositorio (`backbone-academy`) es público y es la web que hoy ve la gente en GitHub Pages: **no se toca** hasta que la plataforma esté lista y Edu apruebe el cambio. Aquí solo consultas el material.
+- Entrega cada avance como *pull request* en el repositorio privado para que Edu lo revise.
 - **Cero claves en el repositorio.** Las claves de Supabase, Bunny, Resend, etc. van en un `.env` local (ya está en `.gitignore`) y en las variables de entorno del hosting. Si una clave llega a subirse por error, avisa y se cambia de inmediato.
 - **Nada de videos ni PDFs de cursos en GitHub.** Los videos van a Bunny Stream y los PDFs al almacenamiento privado de Supabase.
 - **No romper lo que ya existe:** las calculadoras de `herramientas/` y el enlace al simulador PEU SUNASS tienen que seguir funcionando.

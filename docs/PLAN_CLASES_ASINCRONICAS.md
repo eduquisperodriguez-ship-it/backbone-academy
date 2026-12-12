@@ -1,6 +1,6 @@
 # Plan: módulo de Clases Asincrónicas
 
-> **⚠️ La página publicada no se toca.** Este es el encargo para el compañero que construye la nueva plataforma. Se trabaja en paralelo (rama o repositorio aparte) y la web actual sigue igual hasta que Edu apruebe el cambio. Antes de empezar, lee [`EMPIEZA_AQUI.md`](EMPIEZA_AQUI.md).
+> **⚠️ La página publicada no se toca.** Este es el encargo para el compañero que construye la nueva plataforma. Se trabaja en paralelo, en un repositorio privado aparte (`backbone-plataforma`), y la web actual sigue igual hasta que Edu apruebe el cambio. Antes de empezar, lee [`EMPIEZA_AQUI.md`](EMPIEZA_AQUI.md).
 
 ## Para qué
 
@@ -121,5 +121,5 @@ ENTREGABLE PASO A PASO:
 
 1. **Paleta:** el prompt usa `#080A0F` / `#5D9CD4` / oro; el manual de marca y los logos usan azul noche `#18233A` y pizarra `#5A7BB0` (ver `recursos/README.md`). Hay que elegir una.
 2. **Logo oficial:** `recursos/01-logo-nuevo/` (azul noche) o `recursos/01-logo-nuevo/01-logo-v2/` (con índigo).
-3. **Repositorio público o privado:** hoy este repositorio es público y lo sirve GitHub Pages. El plan recomienda pasar el código de la plataforma a un repositorio privado.
+3. ~~Repositorio público o privado~~ **Decidido (12/12/2026):** la plataforma se construye en un repositorio nuevo y privado (`backbone-plataforma`). Este repositorio público sigue siendo la web actual y la fuente de los recursos de marca.
 4. **Datos de la Sección 1:** títulos, duraciones y nombres de los 7 videos y sus PDFs los tiene Edu; se puede preparar un `seed_seccion1.json` cuando toque.
